@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Stick Man Maze FPS</title>
+    <base href="./" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23162234'/%3E%3Ccircle cx='16' cy='10' r='4' fill='%2352b6ff'/%3E%3Cpath d='M16 14v10M10 18h12M16 24l-5 6M16 24l5 6' stroke='%2352b6ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="hud">
+        <div id="hud-left">
+          <span id="level-label">Level 1</span>
+          <span id="enemies-label">Enemies: 0</span>
+          <span id="timer-label">Time: 03:00</span>
+          <span id="score-label">Score: 0</span>
+        </div>
+        <div id="hud-right">
+          <span id="hp-label">HP: 300</span>
+          <span id="ammo-label">Ammo: 30</span>
+          <span id="explosive-label">Explosive: 3</span>
+          <span id="kd-label">K/D: 0.00</span>
+          <span id="status-label">Playing</span>
+        </div>
+      </div>
+
+      <button id="help-toggle" type="button" aria-expanded="false" aria-controls="help-panel">Help?</button>
+      <aside id="help-panel" class="is-hidden" aria-label="Game help">
+        <h3>Help?</h3>
+        <div class="help-tabs">
+          <button id="help-tab-desktop" class="help-tab active" type="button">Desktop</button>
+          <button id="help-tab-mobile" class="help-tab" type="button">Mobile</button>
+        </div>
+
+        <div id="help-desktop" class="help-content active">
+          <p><strong>Move:</strong> WASD</p>
+          <p><strong>Aim:</strong> Mouse</p>
+          <p><strong>Shoot:</strong> Left click</p>
+          <p><strong>Plant Bomb:</strong> R</p>
+          <p><strong>Start Bomb:</strong> E (2s)</p>
+          <p><strong>Bomb Kill Zone:</strong> 3x3 tiles</p>
+        </div>
+
+        <div id="help-mobile" class="help-content">
+          <p><strong>Move:</strong> Left joystick</p>
+          <p><strong>Aim:</strong> Right joystick</p>
+          <p><strong>Shoot:</strong> Fire button</p>
+          <p><strong>Pause:</strong> Top-right pause button</p>
+          <p><strong>Bomb:</strong> Collect explosive pickup first</p>
+        </div>
+
+        <div class="help-items">
+          <p>&#x2764;&#xFE0F; <strong>Health:</strong> restores HP</p>
+          <p>&#x1F52B; <strong>Ammo:</strong> adds bullets</p>
+          <p>&#x1F9E8; <strong>Explosive:</strong> adds bomb count</p>
+        </div>
+      </aside>
+
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Stick man maze game"></canvas>
+
+      <div id="overlay" class="hidden">
+        <div class="card">
+          <h1 id="overlay-title">Paused</h1>
+          <p id="overlay-text">Game paused</p>
+          <div class="buttons">
+            <button id="primary-btn">Resume</button>
+            <button id="secondary-btn">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-controls" aria-hidden="true">
+        <div id="left-pad" class="pad"><div class="thumb"></div></div>
+        <div id="right-pad" class="pad"><div class="thumb"></div></div>
+        <button id="fire-btn">FIRE</button>
+        <button id="pause-btn">II</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
